@@ -19,7 +19,7 @@ function popup(initial = {}) {
       menu = callback;
     },
     Ytk: {
-      featureOn: () => false,
+      featureOn: (key, fallback) => options ? (stored.features?.[key] ?? fallback) : false,
       storeGet: () => stored,
       storeSet: (key, value) => { assert.equal(key, 'settings'); stored = value; },
       openSettings: (value) => { options = value; },
@@ -62,6 +62,12 @@ test('saving preserves current unrelated settings and feature flags', () => {
     queueConfirm: true,
     queuePosition: 'top-left',
   });
+});
+
+test('missing checkbox preserves an enabled feature flag', () => {
+  const result = popup({ features: { queueButtons: true } }).save({});
+  assert.equal(result.queueButtons, true);
+  assert.equal(result.features.queueButtons, true);
 });
 
 test('missing checkbox remains disabled by default', () => {

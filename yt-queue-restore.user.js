@@ -216,7 +216,7 @@
         // Core saves the draft first, but passes only its DEFAULTS view to onSave.
         // Read the saved checkbox and preserve all current script-specific settings.
         const current = raw();
-        const on = current.queueButtons === true;
+        const on = current.queueButtons === undefined ? Ytk.featureOn('queueButtons', false) : current.queueButtons === true;
         const merged = Object.assign({}, current, { queueButtons: on });
         merged.features = Object.assign({}, current.features || {}, { queueButtons: on });
         Ytk.storeSet('settings', merged);
