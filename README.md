@@ -1,3 +1,5 @@
+> Maintained in [chirag127/yt-queue-restore-userscript](https://github.com/chirag127/yt-queue-restore-userscript). [Install](https://raw.githubusercontent.com/chirag127/yt-queue-restore-userscript/main/yt-queue-restore.user.js) · [Catalog](https://chirag127.github.io/userscripts/)
+
 # YT Queue Restore
 
 A hover **+Q** button on feed and search video cards that puts the video straight into Watch Later,

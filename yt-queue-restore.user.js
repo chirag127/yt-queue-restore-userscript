@@ -6,9 +6,9 @@
 // @author       chirag127
 // @license      MIT
 // @match        https://www.youtube.com/*
-// @require      https://raw.githubusercontent.com/chirag127/yt-core-lib/main/yt-core-lib-1.4.0.js
+// @require      https://raw.githubusercontent.com/chirag127/userscripts/main/lib/yt-core/yt-core-lib-1.4.0.js
 // @downloadURL  https://raw.githubusercontent.com/chirag127/yt-queue-restore-userscript/main/yt-queue-restore.user.js
-// @updateURL    https://raw.githubusercontent.com/chirag127/yt-queue-restore-userscript/main/yt-queue-restore.user.js
+// @updateURL  https://raw.githubusercontent.com/chirag127/yt-queue-restore-userscript/main/yt-queue-restore.user.js
 // @grant        GM_getValue
 // @grant        GM_setValue
 // @grant        GM_deleteValue
@@ -17,6 +17,8 @@
 // @connect      *
 // @noframes
 // @run-at       document-idle
+// @homepageURL  https://github.com/chirag127/yt-queue-restore-userscript
+// @supportURL  https://github.com/chirag127/yt-queue-restore-userscript/issues
 // ==/UserScript==
 
 /*
