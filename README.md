@@ -55,6 +55,27 @@ Follow the [install guide](https://github.com/chirag127/userscript-install-guide
 `@require`s [yt-core-lib](https://github.com/chirag127/yt-core-lib), which is never installed on
 its own.
 
+## Test
+
+```bash
+node --check yt-queue-restore.user.js
+node --test settings.test.cjs
+```
+
+The test runs the script in a `node:vm` context with a stubbed `Ytk` and checks how the
+settings save mirrors `queueButtons` into `features.queueButtons`. A live check on a signed-in
+YouTube session is still needed (see `AGENTS.md`).
+
+## Project layout
+
+| Path | Purpose |
+|---|---|
+| `yt-queue-restore.user.js` | the userscript (metadata block, gate, hover button, Queue panel, settings) |
+| `settings.test.cjs` | `node:test` checks for the settings save merge |
+| `AGENTS.md` | rules for changing this script |
+| `okf/` | OKF v0.3 knowledge bundle |
+
 ## Docs
 
 Collection documentation is single-sourced in the workspace bundle: `c:\ws\docs\okf\`.
+Repository notes live in [okf/index.md](okf/index.md).
