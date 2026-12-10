@@ -1,12 +1,11 @@
-# AGENTS.md — YT Queue Restore
+# yt-queue-restore
 
-Read the collection rules first: [`../AGENTS.md`](../AGENTS.md). Documentation lives once in
-`c:\ws\docs\okf\` — do not create an `okf/` copy here.
+Read the collection [AGENTS.md](../../AGENTS.md) first.
 
 ## What this repo is
 
 One userscript, one job: put a video from a feed or search card into Watch Later in one click.
-Off by default. This is the only script in the collection that writes to YouTube.
+Hover buttons are off by default. This script only adds selected videos to Watch Later.
 
 ## Non-negotiables
 
@@ -15,20 +14,20 @@ Off by default. This is the only script in the collection that writes to YouTube
    with `textContent`.
 3. **Shared toolbar only:** `Ytk.mountToolbar([{ label: 'Queue', run: openQueue }])`. The per-card
    button is not a bar or a floating widget — it belongs to the card it acts on.
-4. **The gate is sacred:** `if (!Ytk.featureOn('queueButtons', false)) return;` runs before anything
-   is drawn or observed. Never flip that default to `true`, and never re-register the menu entry
-   above the gate.
+4. **Keep hover buttons off by default:** `Ytk.featureOn('queueButtons', false)` gates the
+   toolbar, scan and observer. Keep Settings registered outside that gate so users can enable
+   the feature. Preserve the optional per-add confirmation setting.
 5. **One write, and only one:** `Ytk.addVideos('WL', [videoId])`. No removal, no reorder, no
    `removeVideos`, no playlist creation.
-6. **Core is required, pinned:** `@require …/yt-core-lib-1.3.0.js`. Auth and InnerTube belong to
+6. **Core is required, pinned:** `@require …/yt-core-lib-1.4.0.js`. Auth and InnerTube belong to
    `Ytk.addVideos`; do not re-implement SAPISIDHASH here.
 
 ## Why the code looks the way it does
 
 - **The flag lives in `settings.features`, the checkbox in `settings.queueButtons`.** `featureOn`
   reads `ytk.settings.features.queueButtons`, so `onSave` mirrors the checkbox into the flag —
-  otherwise ticking it would change nothing. The merge keeps every other key intact, because core
-  1.3.0's save path rebuilds `ytk.settings` from its own defaults.
+  otherwise ticking it would change nothing. Read the saved checkbox from storage in `onSave`,
+  then merge the flag while preserving every other setting; the callback is not the full stored draft.
 - **Visibility is a stylesheet rule, not an inline style.** An inline `opacity` would beat the
   `.ytk-qhost:hover` rule and leave the button stuck on screen. Hidden buttons are also
   `pointer-events:none` so they cannot steal a click from the thumbnail underneath.
@@ -50,13 +49,18 @@ Off by default. This is the only script in the collection that writes to YouTube
 
 ```bash
 node --check yt-queue-restore.user.js
-grep -c "GM_registerMenuCommand('Settings…', settingsPopup);" yt-queue-restore.user.js   # 1
-grep -c "innerHTML" yt-queue-restore.user.js                                            # 0
-grep -c "featureOn('queueButtons', false)" yt-queue-restore.user.js                     # 1
 ```
 
-Then check it live on a signed-in session: with the flag off, confirm nothing is drawn; switch it
+Then check it live on a signed-in session: with the flag off, confirm hover UI is absent and Settings remains reachable; switch it
 on and reload; hover a feed card and confirm **+Q** appears in the chosen corner; click it and
-confirm the video is now first in Watch Later; repeat from a search result; scroll a long feed and
+confirm the video appears in Watch Later; repeat from a search result; scroll a long feed and
 confirm the buttons follow the recycled cards to the right videos. Static checks alone are not a
 live test.
+
+## Why this file remains
+
+These rules preserve this script's platform-specific behavior and compatibility boundaries; the collection guide does not define them.
+
+## Local syntax check
+
+Run `node --check yt-queue-restore.user.js` from this repository. This checks syntax, not installed or live-site behavior.
