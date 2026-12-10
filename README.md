@@ -77,5 +77,5 @@ YouTube session is still needed (see `AGENTS.md`).
 
 ## Docs
 
-Collection documentation is single-sourced in the workspace bundle: `c:\ws\docs\okf\`.
+Collection documentation lives in the [userscripts collection](https://github.com/chirag127/userscripts).
 Repository notes live in [okf/index.md](okf/index.md).
